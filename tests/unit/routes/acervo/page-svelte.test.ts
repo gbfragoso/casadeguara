@@ -11,6 +11,14 @@ const renderOnServer = (form: { livros: (typeof livro)[] } | null) =>
 	parseRenderedBody(render(Page, { props: { data: { colecoes }, form } }).body);
 
 describe('public acervo page', () => {
+	it('declares the official domain as the canonical address of the catalog', () => {
+		const { head } = render(Page, { props: { data: { colecoes }, form: null } });
+
+		const canonical = parseRenderedBody(head).querySelector('link[rel="canonical"]');
+
+		expect(canonical?.getAttribute('href')).toBe('https://www.casadeguara.org.br/acervo');
+	});
+
 	it('labels every search filter of the public catalog', () => {
 		const document = renderOnServer(null);
 

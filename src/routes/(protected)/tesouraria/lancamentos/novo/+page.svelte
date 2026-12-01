@@ -128,8 +128,9 @@
 	</Columns>
 	{#if isEntry}
 		<div>
-			<Checkbox id="depositado" name="depositado" value="true" bind:checked={depositado}
-				>Depósito confirmado</Checkbox>
+			<Checkbox id="depositado" name="depositado" value="true" bind:checked={depositado}>
+				Depósito confirmado
+			</Checkbox>
 		</div>
 	{/if}
 	{#if errors.form?.length}

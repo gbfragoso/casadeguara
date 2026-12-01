@@ -45,8 +45,9 @@
 				<article class="flex flex-col gap-1 border-t border-divider py-4 first:border-t-0 first:pt-0 last:pb-0">
 					<p>
 						<strong class="font-medium text-primary-ink">{aviso.username}</strong>
-						<small class="text-sm text-ink-muted"
-							>{dayjs.utc(aviso.dataCadastro).format('DD/MM/YYYY')}</small>
+						<small class="text-sm text-ink-muted">
+							{dayjs.utc(aviso.dataCadastro).format('DD/MM/YYYY')}
+						</small>
 					</p>
 					<p>{aviso.texto}</p>
 				</article>

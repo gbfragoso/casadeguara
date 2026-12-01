@@ -109,8 +109,9 @@
 				</p>
 				<div class="mt-2 flex flex-col-reverse gap-3 tablet:flex-row tablet:justify-end">
 					<Button type="button" popovertarget={DELETE_DIALOG_ID} popovertargetaction="hide">Cancelar</Button>
-					<Button tone="danger" type="submit" onclick={() => deleteDialog?.hidePopover()}
-						>Confirmar exclusão</Button>
+					<Button tone="danger" type="submit" onclick={() => deleteDialog?.hidePopover()}>
+						Confirmar exclusão
+					</Button>
 				</div>
 			</div>
 		</form>

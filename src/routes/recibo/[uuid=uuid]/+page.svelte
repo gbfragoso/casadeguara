@@ -37,6 +37,7 @@
 
 <svelte:head>
 	<title>{formatDocumentTitle('Recibo de contribuição')}</title>
+	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <PublicHeader />

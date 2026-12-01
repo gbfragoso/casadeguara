@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { INSTITUTION_SITE_ORIGIN } from '#lib/brand/institution.js';
 	import Button from '#lib/components/actions/Button.svelte';
 	import DataTable from '#lib/components/data/DataTable.svelte';
 	import Tag from '#lib/components/feedback/Tag.svelte';
@@ -28,6 +29,10 @@
 		{ id: 'autor', label: 'Autor', placeholder: 'Digite o nome do autor', maxlength: 60 },
 	];
 </script>
+
+<svelte:head>
+	<link rel="canonical" href={`${INSTITUTION_SITE_ORIGIN}/acervo`} />
+</svelte:head>
 
 <PageHeader {breadcrumb} title="Consulta de livros" />
 

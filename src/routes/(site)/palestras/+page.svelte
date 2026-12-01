@@ -19,8 +19,9 @@
 		<p class="font-display text-2xl font-bold text-balance">{heading}</p>
 		<p class="mt-2">
 			{lead}
-			<a href={INSTITUTION_INSTAGRAM_URL} rel="external" class="font-bold text-primary-ink underline">Instagram</a
-			>.
+			<a href={INSTITUTION_INSTAGRAM_URL} rel="external" class="font-bold text-primary-ink underline">
+				Instagram
+			</a>.
 		</p>
 	</div>
 {/snippet}

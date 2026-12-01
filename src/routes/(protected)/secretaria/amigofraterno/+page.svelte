@@ -27,8 +27,9 @@
 	<p>
 		Revise os participantes antes de gerar os cartões. Altere participantes e fotos em <a
 			class="underline"
-			href={resolve('secretaria/cadastros')}>Cadastros</a
-		>.
+			href={resolve('secretaria/cadastros')}>
+			Cadastros
+		</a>.
 	</p>
 	<Tags aria-live="polite">
 		<Tag kind="primary" size="medium">Total: {data.total}</Tag>
