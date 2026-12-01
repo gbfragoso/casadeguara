@@ -49,9 +49,9 @@
 				</h1>
 				<p class="mt-4 text-lg text-ink-muted">
 					Veja no
-					<a href={INSTITUTION_INSTAGRAM_URL} rel="external" class="font-bold text-primary-ink underline"
-						>Instagram</a
-					>.
+					<a href={INSTITUTION_INSTAGRAM_URL} rel="external" class="font-bold text-primary-ink underline">
+						Instagram
+					</a>.
 				</p>
 			{:else}
 				<h1 id="titulo-inicio" class="font-display text-display font-extrabold text-balance text-ink-strong">
@@ -59,9 +59,9 @@
 				</h1>
 				<p class="mt-4 text-lg text-ink-muted">
 					Acompanhe as próximas palestras pelo
-					<a href={INSTITUTION_INSTAGRAM_URL} rel="external" class="font-bold text-primary-ink underline"
-						>Instagram</a
-					>.
+					<a href={INSTITUTION_INSTAGRAM_URL} rel="external" class="font-bold text-primary-ink underline">
+						Instagram
+					</a>.
 				</p>
 			{/if}
 		</div>

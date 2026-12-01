@@ -2,7 +2,6 @@
 	import { resolve } from '$app/paths';
 	import {
 		INSTITUTION_ADDRESS,
-		INSTITUTION_EMAIL,
 		INSTITUTION_INSTAGRAM_URL,
 		INSTITUTION_NAME,
 		INSTITUTION_POSTAL_CODE,
@@ -30,9 +29,6 @@
 		</div>
 		<div>
 			<h2 class="font-display text-xl font-bold text-on-primary">Contato</h2>
-			<p class="mt-3">
-				<a href={`mailto:${INSTITUTION_EMAIL}`} class="text-primary-100 hover:underline">{INSTITUTION_EMAIL}</a>
-			</p>
 			<ul class="-ms-2.5 mt-2 flex gap-1" aria-label="Redes sociais">
 				{#each SOCIAL_LINKS as social (social.href)}
 					<li>
@@ -57,8 +53,9 @@
 							<ul class="mt-2 grid gap-2 border-s border-primary-400 ps-4">
 								{#each item.links as link (link.path)}
 									<li>
-										<a href={resolve(link.path)} class="text-primary-100 hover:underline"
-											>{link.rotulo}</a>
+										<a href={resolve(link.path)} class="text-primary-100 hover:underline">
+											{link.rotulo}
+										</a>
 									</li>
 								{/each}
 							</ul>

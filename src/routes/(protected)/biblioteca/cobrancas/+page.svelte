@@ -73,7 +73,9 @@
 						<a
 							href={resolve('/(protected)/biblioteca/leitores/[id=integer]', {
 								id: `${emprestimo.idleitor}`,
-							})}>{emprestimo.leitor}</a>
+							})}>
+							{emprestimo.leitor}
+						</a>
 					</td>
 					<td>{emprestimo.titulo}</td>
 					<td class="tabular-nums">{emprestimo.numero}</td>

@@ -1,0 +1,10 @@
+{
+	"redirects": [
+		{
+			"source": "/(.*)",
+			"has": [{ "type": "host", "value": "casadeguara\\.vercel\\.app" }],
+			"destination": "https://www.casadeguara.org.br/$1",
+			"permanent": true
+		}
+	]
+}

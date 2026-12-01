@@ -42,14 +42,6 @@ describe('SiteFooter', () => {
 		expect(marks).toEqual(['instagram', 'youtube']);
 	});
 
-	it('keeps the e-mail contact', async () => {
-		const target = await renderComponent(SiteFooter, {});
-
-		expect(readLinks(target, 'a[href^="mailto:"]')).toEqual([
-			['contato@casadeguara.org', 'mailto:contato@casadeguara.org'],
-		]);
-	});
-
 	it('repeats the site menu in its order and ends with the login', async () => {
 		const target = await renderComponent(SiteFooter, {});
 

@@ -87,8 +87,9 @@
 					aria-invalid={invalid}>
 					<option value="" selected={collectionValue === ''}>Todas as coleções</option>
 					{#each colecoes as colecao (colecao.idserie)}
-						<option value={colecao.idserie} selected={collectionValue === `${colecao.idserie}`}
-							>{colecao.nome}</option>
+						<option value={colecao.idserie} selected={collectionValue === `${colecao.idserie}`}>
+							{colecao.nome}
+						</option>
 					{/each}
 				</Select>
 			{/snippet}
@@ -179,7 +180,9 @@
 											element="p"
 											id={`${confirmationId}-title`}
 											icon="fa-solid fa-trash-can"
-											iconTone="danger">Excluir livro</SectionHeading>
+											iconTone="danger">
+											Excluir livro
+										</SectionHeading>
 										<p>
 											Para finalizar a exclusão dos livros é necessário antes excluir os
 											exemplares. Confirma a exclusão de “{livro.titulo}”?
@@ -189,14 +192,17 @@
 											<Button
 												type="button"
 												popovertarget={confirmationId}
-												popovertargetaction="hide">Cancelar</Button>
+												popovertargetaction="hide">
+												Cancelar
+											</Button>
 											<form action="?/excluir" method="POST">
 												<input type="hidden" name="idlivro" value={livro.idlivro} />
 												<Button
 													tone="danger"
 													type="submit"
-													aria-label={`Confirmar exclusão do livro ${livro.titulo}`}
-													>Excluir</Button>
+													aria-label={`Confirmar exclusão do livro ${livro.titulo}`}>
+													Excluir
+												</Button>
 											</form>
 										</div>
 									</div>

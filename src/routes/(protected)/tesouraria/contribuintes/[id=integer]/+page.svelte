@@ -61,8 +61,9 @@
 	</Field>
 	<div>
 		<input type="hidden" name="trab" value="false" />
-		<Checkbox name="trab" id="trab" value="true" checked={workerChecked} {...errorAttributes('trab')}
-			>Trabalhador</Checkbox>
+		<Checkbox name="trab" id="trab" value="true" checked={workerChecked} {...errorAttributes('trab')}>
+			Trabalhador
+		</Checkbox>
 	</div>
 	{#if form?.errors}
 		<InlineNotification kind="danger" aria-live="polite">

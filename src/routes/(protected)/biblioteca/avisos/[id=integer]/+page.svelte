@@ -42,8 +42,9 @@
 				bind:value={submittedText} />
 		{/snippet}
 	</Field>
-	<Button type="submit" tone="primary" loading={formEnhancer.loading} bold class="mt-6 tablet:min-w-40"
-		>Atualizar</Button>
+	<Button type="submit" tone="primary" loading={formEnhancer.loading} bold class="mt-6 tablet:min-w-40">
+		Atualizar
+	</Button>
 </Card>
 
 {#if form?.status === 200}

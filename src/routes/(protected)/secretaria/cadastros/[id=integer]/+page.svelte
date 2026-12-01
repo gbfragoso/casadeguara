@@ -129,7 +129,9 @@
 					id={removal.name}
 					value="true"
 					checked={form?.values?.[removal.name] === 'true'}
-					{...errorAttributes(removal.name)}>{removal.label}</Checkbox>
+					{...errorAttributes(removal.name)}>
+					{removal.label}
+				</Checkbox>
 			</Column>
 		{/each}
 		<Column class={FIELD_WIDTHS.regular}>
@@ -168,8 +170,9 @@
 	{/each}
 	<ChoiceGroup>
 		<input type="hidden" name="trab" value="false" />
-		<Checkbox name="trab" id="trab" value="true" checked={workerChecked} {...errorAttributes('trab')}
-			>Trabalhador</Checkbox>
+		<Checkbox name="trab" id="trab" value="true" checked={workerChecked} {...errorAttributes('trab')}>
+			Trabalhador
+		</Checkbox>
 	</ChoiceGroup>
 	{#if form?.errors}
 		<InlineNotification kind="danger" aria-live="polite">

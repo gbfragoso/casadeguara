@@ -127,7 +127,9 @@
 							id={`${accessFieldName(module.path)}-${level.value}`}
 							name={accessFieldName(module.path)}
 							value={level.value}
-							checked={levelOf(module.path) === level.value}>{level.label}</Radio>
+							checked={levelOf(module.path) === level.value}>
+							{level.label}
+						</Radio>
 					{/each}
 				</ChoiceGroup>
 			</fieldset>
@@ -144,7 +146,9 @@
 				name="superuser"
 				checked={values?.access.superuser ?? false}
 				aria-invalid={superuserErrors.length > 0 ? 'true' : undefined}
-				aria-describedby={superuserDescription}>Superusuário</Checkbox>
+				aria-describedby={superuserDescription}>
+				Superusuário
+			</Checkbox>
 		</div>
 		<p id={SUPERUSER_HELP_ID} class="text-sm text-ink-muted">
 			Libera apenas a gestão de usuários, sem acesso aos módulos.

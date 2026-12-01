@@ -38,8 +38,9 @@
 </Card>
 
 {#if form?.mensagem}
-	<InlineNotification kind="danger" class="mt-6" role="alert" aria-live="assertive"
-		>{form.mensagem}</InlineNotification>
+	<InlineNotification kind="danger" class="mt-6" role="alert" aria-live="assertive">
+		{form.mensagem}
+	</InlineNotification>
 {/if}
 
 {#if data.busca.trim()}
@@ -51,13 +52,15 @@
 				{#each data.candidatos as candidato (candidato.cadastroId)}
 					<li class="flex flex-wrap items-center gap-3 py-2">
 						<span class="min-w-0 flex-1 font-medium wrap-anywhere">{candidato.nome}</span>
-						<Tag kind={candidato.temFoto ? 'success' : undefined}
-							>{candidato.temFoto ? 'Com foto' : 'Sem foto'}</Tag>
+						<Tag kind={candidato.temFoto ? 'success' : undefined}>
+							{candidato.temFoto ? 'Com foto' : 'Sem foto'}
+						</Tag>
 						{#if candidato.palestranteId === null}
 							<form method="POST" action="?/importar" {@attach importEnhancer.submitWithLoading}>
 								<input type="hidden" name="cadastroId" value={candidato.cadastroId} />
-								<Button type="submit" tone="primary" aria-label={`Importar ${candidato.nome}`}
-									>Importar</Button>
+								<Button type="submit" tone="primary" aria-label={`Importar ${candidato.nome}`}>
+									Importar
+								</Button>
 							</form>
 						{:else}
 							<Tag kind="info">Já importado</Tag>
@@ -65,7 +68,9 @@
 								tone="link"
 								href={resolve('/(protected)/comunicacao/palestrantes/[id=integer]', {
 									id: `${candidato.palestranteId}`,
-								})}>Ver palestrante</Button>
+								})}>
+								Ver palestrante
+							</Button>
 						{/if}
 					</li>
 				{/each}

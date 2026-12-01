@@ -110,7 +110,9 @@
 							<Radio
 								name="depositado"
 								value={option.value}
-								checked={fieldValue('depositado') === option.value}>{option.label}</Radio>
+								checked={fieldValue('depositado') === option.value}>
+								{option.label}
+							</Radio>
 						{/each}
 					</ChoiceGroup>
 				</fieldset>
@@ -122,7 +124,9 @@
 							name="trabalhadores"
 							id="trabalhadores"
 							value="true"
-							checked={fieldValue('trabalhadores') === 'true'}>Somente trabalhadores</Checkbox>
+							checked={fieldValue('trabalhadores') === 'true'}>
+							Somente trabalhadores
+						</Checkbox>
 					{/snippet}
 				</Field>
 			</Column>

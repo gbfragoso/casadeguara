@@ -53,8 +53,9 @@
 						aria-describedby={reasonErrors.length ? 'motivo-errors' : undefined}
 						aria-errormessage={reasonErrors.length ? 'motivo-errors' : undefined} />
 					{#if reasonErrors.length}
-						<ErrorMessage id="motivo-errors" role="alert" tabindex={-1} {@attach focusError}
-							>{reasonErrors.join(' ')}</ErrorMessage>
+						<ErrorMessage id="motivo-errors" role="alert" tabindex={-1} {@attach focusError}>
+							{reasonErrors.join(' ')}
+						</ErrorMessage>
 					{/if}
 				{/snippet}
 			</Field>
