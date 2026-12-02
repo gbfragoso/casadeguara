@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import institutionSeal from '#lib/brand/casa-de-guara-seal.png';
 	import { LOGIN_PATH } from '#lib/navigation/system-modules.js';
-	import { SITE_MENU, isCurrentPage } from '#lib/site/menu.js';
+	import { SITE_MENU, isCurrentPage, type SiteSectionPath } from '#lib/site/menu.js';
 
 	import SiteNavGroup from './SiteNavGroup.svelte';
 	import SiteIcon from './SiteIcon.svelte';
@@ -12,14 +12,14 @@
 	let { currentPath }: Props = $props();
 
 	let menuOpen = $state(false);
-	let openGroupId = $state<string | null>(null);
+	let openGroupPath = $state<SiteSectionPath | null>(null);
 
 	const closeGroup = () => {
-		openGroupId = null;
+		openGroupPath = null;
 	};
 
-	const toggleGroup = (id: string) => {
-		openGroupId = openGroupId === id ? null : id;
+	const toggleGroup = (path: SiteSectionPath) => {
+		openGroupPath = openGroupPath === path ? null : path;
 	};
 
 	const closeMenu = () => {
@@ -57,8 +57,8 @@
 						<SiteNavGroup
 							group={item}
 							{currentPath}
-							open={openGroupId === item.id}
-							onToggle={() => toggleGroup(item.id)}
+							open={openGroupPath === item.path}
+							onToggle={() => toggleGroup(item.path)}
 							onClose={closeGroup}
 							onNavigate={closeMenu} />
 					{:else}

@@ -50,33 +50,18 @@ describe('SiteFooter', () => {
 		]);
 	});
 
-	it('repeats the site menu in its order and ends with the login', async () => {
+	it('repeats the first level of the site menu in its order and ends with the login', async () => {
 		const target = await renderComponent(SiteFooter, {});
 
-		const links = readLinks(target, 'nav a').map(([label]) => label);
+		const links = readLinks(target, 'nav a');
 
 		expect(links).toEqual([
-			'A instituição',
-			'Diretoria',
-			'Biblioteca',
-			'Evangelização',
-			'Juventude',
-			'Manjedoura',
-			'Recanto de Potira',
-			'Palestras',
-			'Atendimento Fraterno',
-			'Codificação',
-			'Curso de Passes',
-			'Evangelho no Lar',
-			'Login',
+			['A instituição', '/a-instituicao'],
+			['Diretoria', '/diretoria'],
+			['Departamentos', '/departamentos'],
+			['Palestras', '/palestras'],
+			['Material de Estudo', '/material-de-estudo'],
+			['Login', '/login'],
 		]);
-	});
-
-	it('names each menu group above its pages', async () => {
-		const target = await renderComponent(SiteFooter, {});
-
-		const groups = [...target.querySelectorAll('nav li:has(> ul) > span')].map((label) => label.textContent);
-
-		expect(groups).toEqual(['Departamentos', 'Material de Estudo']);
 	});
 });
