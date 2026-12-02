@@ -13,6 +13,8 @@ export const SITE_ROUTES: readonly CatalogRoute[] = [
 	siteRoute('a-instituicao', '/a-instituicao', '/a-instituicao'),
 	siteRoute('diretoria', '/diretoria', '/diretoria'),
 	siteRoute('palestras', '/palestras', '/palestras'),
+	siteRoute('departamentos', '/departamentos', '/departamentos'),
 	siteRoute('departamento', '/departamentos/[departamento]', '/departamentos/recanto'),
+	siteRoute('materiais-de-estudo', '/material-de-estudo', '/material-de-estudo'),
 	siteRoute('material-de-estudo', '/material-de-estudo/[material]', '/material-de-estudo/curso-de-passes'),
 ];

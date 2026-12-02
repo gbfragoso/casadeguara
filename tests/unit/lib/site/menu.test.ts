@@ -20,6 +20,15 @@ describe('site menu', () => {
 		expect(labels).toEqual(['A instituição', 'Diretoria', 'Departamentos', 'Palestras', 'Material de Estudo']);
 	});
 
+	it('leads each group to the page that lists its links', () => {
+		const paths = SITE_MENU.filter((item) => item.kind === 'group').map((group) => [group.rotulo, group.path]);
+
+		expect(paths).toEqual([
+			['Departamentos', 'departamentos'],
+			['Material de Estudo', 'material-de-estudo'],
+		]);
+	});
+
 	it('leads each department to its own page', () => {
 		const links = describeLinks(findGroup('Departamentos'));
 
@@ -78,5 +87,13 @@ describe('site menu', () => {
 		const holding = groups.map((group) => holdsCurrentPage(group, '/material-de-estudo/codificacao'));
 
 		expect(holding).toEqual([false, true]);
+	});
+
+	it('tells that a group holds its own listing page', () => {
+		const groups = SITE_MENU.filter((item) => item.kind === 'group');
+
+		const holding = groups.map((group) => holdsCurrentPage(group, '/departamentos/'));
+
+		expect(holding).toEqual([true, false]);
 	});
 });

@@ -18,7 +18,7 @@
 	let container: HTMLLIElement;
 	let button: HTMLButtonElement;
 
-	let submenuId = $derived(`submenu-${group.id}`);
+	let submenuId = $derived(`submenu-${group.path}`);
 	let holdsCurrent = $derived(holdsCurrentPage(group, currentPath));
 
 	const isInside = (target: EventTarget | null) => target instanceof Node && container.contains(target);

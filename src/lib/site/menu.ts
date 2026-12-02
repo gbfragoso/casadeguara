@@ -1,7 +1,10 @@
 import { DEPARTMENT_PAGE_SLUGS, type DepartmentPageSlug } from './department-pages/slugs.js';
 import { STUDY_MATERIAL_SLUGS, type StudyMaterialSlug } from './study-materials/slugs.js';
 
+export type SiteSectionPath = 'departamentos' | 'material-de-estudo';
+
 export type SitePath =
+	| SiteSectionPath
 	| 'a-instituicao'
 	| 'diretoria'
 	| 'palestras'
@@ -10,7 +13,7 @@ export type SitePath =
 
 export type SiteMenuLink = { kind: 'link'; rotulo: string; path: SitePath };
 
-export type SiteMenuGroup = { kind: 'group'; id: string; rotulo: string; links: readonly SiteMenuLink[] };
+export type SiteMenuGroup = { kind: 'group'; path: SiteSectionPath; rotulo: string; links: readonly SiteMenuLink[] };
 
 export type SiteMenuItem = SiteMenuLink | SiteMenuGroup;
 
@@ -37,18 +40,32 @@ const STUDY_MATERIAL_LINKS = STUDY_MATERIAL_SLUGS.map((slug) =>
 	link(STUDY_MATERIAL_LABELS[slug], `material-de-estudo/${slug}`),
 );
 
+export const DEPARTMENT_MENU_GROUP: SiteMenuGroup = {
+	kind: 'group',
+	path: 'departamentos',
+	rotulo: 'Departamentos',
+	links: DEPARTMENT_LINKS,
+};
+
+export const STUDY_MATERIAL_MENU_GROUP: SiteMenuGroup = {
+	kind: 'group',
+	path: 'material-de-estudo',
+	rotulo: 'Material de Estudo',
+	links: STUDY_MATERIAL_LINKS,
+};
+
 export const SITE_MENU: readonly SiteMenuItem[] = [
 	link('A instituição', 'a-instituicao'),
 	link('Diretoria', 'diretoria'),
-	{ kind: 'group', id: 'departamentos', rotulo: 'Departamentos', links: DEPARTMENT_LINKS },
+	DEPARTMENT_MENU_GROUP,
 	link('Palestras', 'palestras'),
-	{ kind: 'group', id: 'material-de-estudo', rotulo: 'Material de Estudo', links: STUDY_MATERIAL_LINKS },
+	STUDY_MATERIAL_MENU_GROUP,
 ];
 
 const TRAILING_SLASH = /\/$/;
 
-export const isCurrentPage = (menuLink: SiteMenuLink, currentPath: string) =>
-	currentPath.replace(TRAILING_SLASH, '') === `/${menuLink.path}`;
+export const isCurrentPage = (menuItem: SiteMenuItem, currentPath: string) =>
+	currentPath.replace(TRAILING_SLASH, '') === `/${menuItem.path}`;
 
 export const holdsCurrentPage = (group: SiteMenuGroup, currentPath: string) =>
-	group.links.some((menuLink) => isCurrentPage(menuLink, currentPath));
+	isCurrentPage(group, currentPath) || group.links.some((menuLink) => isCurrentPage(menuLink, currentPath));

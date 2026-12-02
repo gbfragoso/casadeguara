@@ -22,14 +22,22 @@ describe('SiteFooter', () => {
 		]);
 	});
 
-	it('shows the social networks as icons without visible text', async () => {
+	it('names each social network beside its icon', async () => {
 		const target = await renderComponent(SiteFooter, {});
 
 		const texts = [...target.querySelectorAll('ul[aria-label="Redes sociais"] a')].map((link) =>
 			link.textContent?.trim(),
 		);
 
-		expect(texts).toEqual(['', '']);
+		expect(texts).toEqual(['Instagram', 'YouTube']);
+	});
+
+	it('invites the visitor to follow the social networks', async () => {
+		const target = await renderComponent(SiteFooter, {});
+
+		const headings = [...target.querySelectorAll('h2')].map((heading) => heading.textContent?.trim());
+
+		expect(headings).toContain('Siga a Casa');
 	});
 
 	it('draws each social network with its own brand mark', async () => {
@@ -42,33 +50,18 @@ describe('SiteFooter', () => {
 		expect(marks).toEqual(['instagram', 'youtube']);
 	});
 
-	it('repeats the site menu in its order and ends with the login', async () => {
+	it('repeats the first level of the site menu in its order and ends with the login', async () => {
 		const target = await renderComponent(SiteFooter, {});
 
-		const links = readLinks(target, 'nav a').map(([label]) => label);
+		const links = readLinks(target, 'nav a');
 
 		expect(links).toEqual([
-			'A instituição',
-			'Diretoria',
-			'Biblioteca',
-			'Evangelização',
-			'Juventude',
-			'Manjedoura',
-			'Recanto de Potira',
-			'Palestras',
-			'Atendimento Fraterno',
-			'Codificação',
-			'Curso de Passes',
-			'Evangelho no Lar',
-			'Login',
+			['A instituição', '/a-instituicao'],
+			['Diretoria', '/diretoria'],
+			['Departamentos', '/departamentos'],
+			['Palestras', '/palestras'],
+			['Material de Estudo', '/material-de-estudo'],
+			['Login', '/login'],
 		]);
-	});
-
-	it('names each menu group above its pages', async () => {
-		const target = await renderComponent(SiteFooter, {});
-
-		const groups = [...target.querySelectorAll('nav li:has(> ul) > span')].map((label) => label.textContent);
-
-		expect(groups).toEqual(['Departamentos', 'Material de Estudo']);
 	});
 });
