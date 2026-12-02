@@ -102,11 +102,13 @@
 	{/each}
 	<ChoiceGroup>
 		<input type="hidden" name="trab" value="false" />
-		<Checkbox name="trab" id="trab" value="true" bind:checked={values.trab} {...errorAttributes('trab')}
-			>Trabalhador</Checkbox>
+		<Checkbox name="trab" id="trab" value="true" bind:checked={values.trab} {...errorAttributes('trab')}>
+			Trabalhador
+		</Checkbox>
 		<input type="hidden" name="status" value="false" />
-		<Checkbox name="status" id="status" value="true" bind:checked={values.status} {...errorAttributes('status')}
-			>Ativo</Checkbox>
+		<Checkbox name="status" id="status" value="true" bind:checked={values.status} {...errorAttributes('status')}>
+			Ativo
+		</Checkbox>
 	</ChoiceGroup>
 	{#if form?.errors}
 		<InlineNotification kind="danger" aria-live="polite">

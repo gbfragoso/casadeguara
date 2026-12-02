@@ -83,7 +83,9 @@
 			value="true"
 			bind:checked={workersOnly}
 			aria-describedby={form?.errors?.trabalhadores?.length ? 'trabalhadores-errors' : undefined}
-			aria-invalid={form?.errors?.trabalhadores?.length ? 'true' : undefined}>Somente trabalhadores</Checkbox>
+			aria-invalid={form?.errors?.trabalhadores?.length ? 'true' : undefined}>
+			Somente trabalhadores
+		</Checkbox>
 	</div>
 	<ButtonGroup class="mt-2">
 		<Button type="submit" tone="primary" loading={formEnhancer.loading} bold class="tablet:min-w-50">
@@ -109,15 +111,17 @@
 </Card>
 
 {#if flagError}
-	<InlineNotification kind="danger" role="alert" aria-live="polite" class="mt-6"
-		><p>{flagError}</p></InlineNotification>
+	<InlineNotification kind="danger" role="alert" aria-live="polite" class="mt-6">
+		<p>{flagError}</p>
+	</InlineNotification>
 {/if}
 
 {#if cadastros !== undefined}
 	<Card class="mt-6 flex flex-col gap-4">
-		<InlineNotification kind="warning" element="p"
-			>Obs.: Somente os nomes marcados nas colunas &quot;trabalhador&quot; e &quot;frequência&quot; aparecerão na
-			lista de presença.</InlineNotification>
+		<InlineNotification kind="warning" element="p">
+			Obs.: Somente os nomes marcados nas colunas &quot;trabalhador&quot; e &quot;frequência&quot; aparecerão na
+			lista de presença.
+		</InlineNotification>
 		{#if cadastros.length === 0}
 			<p>Nenhum cadastro encontrado.</p>
 		{:else}

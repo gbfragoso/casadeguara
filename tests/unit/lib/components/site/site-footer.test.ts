@@ -22,14 +22,22 @@ describe('SiteFooter', () => {
 		]);
 	});
 
-	it('shows the social networks as icons without visible text', async () => {
+	it('names each social network beside its icon', async () => {
 		const target = await renderComponent(SiteFooter, {});
 
 		const texts = [...target.querySelectorAll('ul[aria-label="Redes sociais"] a')].map((link) =>
 			link.textContent?.trim(),
 		);
 
-		expect(texts).toEqual(['', '']);
+		expect(texts).toEqual(['Instagram', 'YouTube']);
+	});
+
+	it('invites the visitor to follow the social networks', async () => {
+		const target = await renderComponent(SiteFooter, {});
+
+		const headings = [...target.querySelectorAll('h2')].map((heading) => heading.textContent?.trim());
+
+		expect(headings).toContain('Siga a Casa');
 	});
 
 	it('draws each social network with its own brand mark', async () => {
@@ -40,14 +48,6 @@ describe('SiteFooter', () => {
 		);
 
 		expect(marks).toEqual(['instagram', 'youtube']);
-	});
-
-	it('keeps the e-mail contact', async () => {
-		const target = await renderComponent(SiteFooter, {});
-
-		expect(readLinks(target, 'a[href^="mailto:"]')).toEqual([
-			['contato@casadeguara.org', 'mailto:contato@casadeguara.org'],
-		]);
 	});
 
 	it('repeats the first level of the site menu in its order and ends with the login', async () => {

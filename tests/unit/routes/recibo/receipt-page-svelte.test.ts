@@ -64,6 +64,14 @@ describe('public receipt page', () => {
 		expect(document.body.textContent).not.toContain('150.00');
 	});
 
+	it('keeps the contributor receipt out of search engines', () => {
+		const { head } = renderActiveReceipt('1700');
+
+		const robots = parseRenderedBody(head).querySelector('meta[name="robots"]');
+
+		expect(robots?.getAttribute('content')).toBe('noindex');
+	});
+
 	it('renders the public receipt without the module shell', () => {
 		const document = parseRenderedBody(renderActiveReceipt('1700').body);
 

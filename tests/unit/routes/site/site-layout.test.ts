@@ -23,4 +23,12 @@ describe('public site layout', () => {
 
 		expect(current?.textContent?.trim()).toBe('Diretoria');
 	});
+
+	it('declares the official domain as the canonical address of the page', async () => {
+		await renderComponent(SiteLayout, { children: htmlSnippet('<p></p>') });
+
+		const canonical = document.head.querySelector('link[rel="canonical"]');
+
+		expect(canonical?.getAttribute('href')).toBe('https://www.casadeguara.org.br/diretoria');
+	});
 });

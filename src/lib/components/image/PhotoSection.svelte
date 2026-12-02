@@ -131,8 +131,9 @@
 
 <Card element="section" class="mt-4" aria-labelledby="foto-title">
 	<SectionHeading id="foto-title" class="mb-4">
-		Foto <Tag kind={hasPhoto ? 'success' : undefined} aria-live="polite"
-			>{hasPhoto ? 'Cadastrada' : 'Pendente'}</Tag>
+		Foto <Tag kind={hasPhoto ? 'success' : undefined} aria-live="polite">
+			{hasPhoto ? 'Cadastrada' : 'Pendente'}
+		</Tag>
 	</SectionHeading>
 
 	{#if hasPhoto}
@@ -213,8 +214,9 @@
 	</ButtonGroup>
 
 	{#if photoError}
-		<InlineNotification kind="danger" class="mt-4" role="alert" aria-live="assertive"
-			>{photoError}</InlineNotification>
+		<InlineNotification kind="danger" class="mt-4" role="alert" aria-live="assertive">
+			{photoError}
+		</InlineNotification>
 	{:else if form?.operation === 'photoSaved' && form.status === 200}
 		<InlineNotification kind="success" class="mt-4" role="status" aria-live="polite">
 			Foto salva com sucesso!
@@ -228,7 +230,8 @@
 			Foto removida com sucesso!
 		</InlineNotification>
 	{:else if localError}
-		<InlineNotification kind="danger" class="mt-4" role="alert" aria-live="assertive"
-			>{localError}</InlineNotification>
+		<InlineNotification kind="danger" class="mt-4" role="alert" aria-live="assertive">
+			{localError}
+		</InlineNotification>
 	{/if}
 </Card>

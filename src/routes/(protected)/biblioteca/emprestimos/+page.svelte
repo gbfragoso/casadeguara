@@ -155,12 +155,15 @@
 						<a
 							href={resolve('/(protected)/biblioteca/leitores/[id=integer]', {
 								id: `${emprestimo.idleitor}`,
-							})}>{emprestimo.leitor}</a>
+							})}>
+							{emprestimo.leitor}
+						</a>
 					</td>
 					<td>{emprestimo.titulo}</td>
 					<td class="tabular-nums">{emprestimo.numero}</td>
-					<td id={`${emprestimo.idemp}devolucao`} class="tabular-nums"
-						>{update.dueDate ?? formatDate(emprestimo.data_devolucao)}</td>
+					<td id={`${emprestimo.idemp}devolucao`} class="tabular-nums">
+						{update.dueDate ?? formatDate(emprestimo.data_devolucao)}
+					</td>
 					<td aria-live="polite"><Tag id={`${emprestimo.idemp}`} kind={status.kind}>{status.label}</Tag></td>
 					<td class="print:hidden">
 						<div class="flex gap-1">

@@ -30,15 +30,7 @@ export default defineConfig({
 		tailwindcss(),
 		sveltekit({
 			preprocess: vitePreprocess(),
-			adapter: adapter({
-				runtime: 'nodejs24.x',
-				images: {
-					sizes: [640, 828, 1200, 1920, 3840],
-					formats: ['image/avif', 'image/webp'],
-					minimumCacheTTL: 300,
-					domains: ['casadeguara.vercel.app'],
-				},
-			}),
+			adapter: adapter({ runtime: 'nodejs24.x' }),
 		}),
 		treasuryChartProofPlugin(),
 	],
@@ -49,6 +41,8 @@ export default defineConfig({
 	server: {
 		hmr: process.env.NODE_ENV !== 'test',
 		fs: { allow: [resolve('.')] },
+		// Every route in the Vercel build output links to the same function, and the watcher follows each link.
+		watch: { ignored: ['**/.vercel/**'] },
 	},
 	resolve: {
 		conditions: process.env.VITEST ? ['browser'] : undefined,

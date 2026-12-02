@@ -22,8 +22,9 @@
 				<a
 					href={item.href}
 					aria-current={current ? 'page' : undefined}
-					class={current ? 'font-medium text-ink-strong' : 'text-ink-muted hover:text-primary-ink'}
-					>{item.label}</a>
+					class={current ? 'font-medium text-ink-strong' : 'text-ink-muted hover:text-primary-ink'}>
+					{item.label}
+				</a>
 			</li>
 		{/each}
 	</ol>

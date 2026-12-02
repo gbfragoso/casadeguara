@@ -78,7 +78,9 @@
 					popovertarget={confirmationId}
 					popovertargetaction="hide"
 					aria-label={`Confirmar exclusão da palestra ${name}`}
-					onclick={onDelete}>Excluir</Button>
+					onclick={onDelete}>
+					Excluir
+				</Button>
 			</div>
 		</div>
 	{/if}
