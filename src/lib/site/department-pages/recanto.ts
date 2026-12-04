@@ -5,7 +5,7 @@ export const RECANTO_PAGE: DepartmentPageContent = {
 	titulo: 'Recanto de Potira',
 	capa: RECANTO_COVER,
 	paragrafos: [
-		'O Recanto de Potira faz parte do Núcleo de Promoção Social do Grupo Espírita Casa de Guará.',
+		'O Recanto de Potira é núcleo de promoção social do Grupo Espírita Casa de Guará.',
 		'Sediado na rua do Cajueiro nº 26, bairro Nova Ferradas, Itabuna/BA, tem como objetivo acolher as gestantes do bairro de Nova Ferradas e bairros circunvizinhos.',
 		'Este trabalho, iniciado em 2008, mudou a realidade da taxa de mortalidade infantil no bairro, que na época era a mais alta de Itabuna, se tornando hoje um dos bairros de menor taxa.',
 		'As gestantes são entrevistadas a partir do 3º mês de gestação e após a entrevista, são visitadas nas suas residências, completando assim o cadastro no programa. Nos meses subsequentes elas são acolhidas por uma equipe multidisciplinar que acompanha o andamento do pré-natal, fazem orientações a respeito dos cuidados com a gestação, com o bebê e o autocuidado, entre outras.',
