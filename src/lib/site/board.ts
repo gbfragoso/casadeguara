@@ -81,7 +81,7 @@ export const BOARD_COORDINATIONS = {
 	),
 	'recanto-saude-juridica': boardGroup(
 		'Área de Saúde e de Orientação Jurídica',
-		['Coordenadora', 'Andréa Carla Barreto Ferreira'],
+		['Coordenadora', 'Renata Andrade Santana da Costa'],
 		['Coordenadora Adjunta', 'Thiara Carvalho Lisboa da Santana de Lima'],
 	),
 	'comunicacao-social': boardGroup(

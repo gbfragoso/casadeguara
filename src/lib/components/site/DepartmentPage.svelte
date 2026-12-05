@@ -44,9 +44,6 @@
 {/if}
 
 <div class="pb-24 tablet:pb-32">
-	{#each content.galerias as gallery (gallery.titulo)}
-		<PhotoGallery {gallery} />
-	{/each}
 	{#if content.citacao}
 		<figure class="mx-auto max-w-3xl px-4 pt-20 text-center tablet:pt-28">
 			<blockquote class="font-display text-3xl font-bold text-balance text-primary-ink tablet:text-4xl">
@@ -55,4 +52,7 @@
 			<figcaption class="mt-4 text-ink-muted">{content.citacao.fonte}</figcaption>
 		</figure>
 	{/if}
+	{#each content.galerias as gallery (gallery.titulo)}
+		<PhotoGallery {gallery} />
+	{/each}
 </div>
