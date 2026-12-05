@@ -101,7 +101,16 @@ describe('department page', () => {
 		expect(document.querySelector('#titulo-acompanhamento')).toBeNull();
 	});
 
-	it('closes with the quotation and its source', () => {
+	it('places the quotation before the photo galleries', () => {
+		const document = renderDepartment('recanto');
+
+		const order = [...document.querySelectorAll('blockquote, h2')].map((element) => element.textContent?.trim());
+		const quotationIndex = order.findIndex((text) => text?.startsWith('“'));
+
+		expect(order[quotationIndex + 1]).toBe('Sede');
+	});
+
+	it('shows the quotation and its source', () => {
 		const document = renderDepartment('biblioteca');
 
 		expect(document.querySelector('blockquote')?.textContent?.trim()).toBe(
