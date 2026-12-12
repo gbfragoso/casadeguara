@@ -13,9 +13,13 @@ vi.mock('$app/server', async () => {
 
 import { createCardSlots, PHOTO_FRAME } from '#lib/image/geometry/card.js';
 import { loadPdfAssets } from '#lib/server/pdf/amigo-fraterno/assets.js';
-import { drawBlankCard } from '#lib/server/pdf/amigo-fraterno/card.js';
+import { drawBlankCard, drawCard } from '#lib/server/pdf/amigo-fraterno/card.js';
 
 type Area = { x: number; y: number; width: number; height: number };
+
+const CAP_HEIGHT_RATIO = 0.714;
+const BODY_X_OFFSET = 344;
+const MINIMUM_CLEARANCE = 8;
 
 const [slot] = createCardSlots();
 const photoFrame: Area = {
@@ -31,7 +35,7 @@ const overlaps = (first: Area, second: Area) =>
 	first.y < second.y + second.height &&
 	second.y < first.y + first.height;
 
-const drawBlankCardOnSpiedPage = async () => {
+const createSpiedPage = async () => {
 	const document = await PDFDocument.create();
 	const assets = await loadPdfAssets(document);
 	const page = document.addPage();
@@ -41,8 +45,36 @@ const drawBlankCardOnSpiedPage = async () => {
 		drawImage: vi.spyOn(page, 'drawImage'),
 		drawRectangle: vi.spyOn(page, 'drawRectangle'),
 	};
+	return { page, assets, spies };
+};
+
+const drawBlankCardOnSpiedPage = async () => {
+	const { page, assets, spies } = await createSpiedPage();
 	await drawBlankCard(page, slot, assets, '22/11/2026');
 	return spies;
+};
+
+const drawNamedCardTexts = async (name: string) => {
+	const { page, assets, spies } = await createSpiedPage();
+	await drawCard(page, { id: 1, name, photo: null, number: '20' }, slot, assets, '10/06/2027');
+	return spies.drawText.mock.calls.map(([text, options]) => ({
+		text,
+		x: options?.x ?? 0,
+		baseline: options?.y ?? 0,
+		top: (options?.y ?? 0) + (options?.size ?? 0) * CAP_HEIGHT_RATIO,
+	}));
+};
+
+const measureBodyGaps = (texts: Awaited<ReturnType<typeof drawNamedCardTexts>>, nameLines: string[]) => {
+	const body = texts.filter(({ x }) => x >= slot.x + BODY_X_OFFSET);
+	const find = (start: string) => body.find(({ text }) => text.startsWith(start))!;
+	const [firstLine, lastLine] = [find(nameLines[0]), find(nameLines.at(-1)!)];
+	const drawDate = find('Próximo sorteio');
+	return [
+		find('Amigo Fraterno').baseline - drawDate.top,
+		drawDate.baseline - firstLine.top,
+		lastLine.baseline - find('"Existem').top,
+	];
 };
 
 afterEach(() => {
@@ -67,8 +99,8 @@ describe('blank amigo fraterno card', () => {
 		expect(starts).toEqual(
 			expect.arrayContaining([
 				{ x: slot.x + 14, y: slot.y + slot.height - 25 },
-				{ x: slot.x + 14, y: slot.y + slot.height - 68 },
-				{ x: slot.x + 344, y: slot.y + slot.height - 83 },
+				{ x: slot.x + 14, y: slot.y + slot.height - 60 },
+				{ x: slot.x + BODY_X_OFFSET, y: expect.closeTo(slot.y + slot.height - 78.3, 1) },
 			]),
 		);
 	});
@@ -81,5 +113,29 @@ describe('blank amigo fraterno card', () => {
 
 		expect(outlines).toContainEqual(expect.objectContaining(photoFrame));
 		expect(images.filter((image) => overlaps(image, photoFrame))).toEqual([]);
+	});
+});
+
+describe('amigo fraterno card with a participant name', () => {
+	it.each([
+		{ name: 'ANA SOUZA', nameLines: ['ANA SOUZA'] },
+		{ name: 'ARLETE VICTÓRIA DE MELLO BRANDÃO', nameLines: ['ARLETE VICTÓRIA DE MELLO', 'BRANDÃO'] },
+	])('spaces the body texts evenly around $name', async ({ name, nameLines }) => {
+		const texts = await drawNamedCardTexts(name);
+
+		const [titleGap, drawDateGap, nameGap] = measureBodyGaps(texts, nameLines);
+
+		expect(titleGap).toBeGreaterThan(MINIMUM_CLEARANCE);
+		expect(drawDateGap).toBeCloseTo(titleGap);
+		expect(nameGap).toBeCloseTo(titleGap);
+	});
+
+	it('keeps a two-line stub name clear of the representative label', async () => {
+		const texts = await drawNamedCardTexts('ARLETE VICTÓRIA DE MELLO BRANDÃO');
+
+		const lastNameLine = texts.find(({ text, x }) => text === 'BRANDÃO' && x === slot.x + 14)!;
+		const label = texts.find(({ text }) => text === 'Representado(a) por:')!;
+
+		expect(lastNameLine.baseline - label.top).toBeGreaterThan(MINIMUM_CLEARANCE);
 	});
 });
