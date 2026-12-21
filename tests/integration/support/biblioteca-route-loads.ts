@@ -18,6 +18,7 @@ import { load as editNotice } from '../../../src/routes/(protected)/biblioteca/a
 import { load as bookList } from '../../../src/routes/(protected)/biblioteca/livros/+page.server';
 import { load as bookCreate } from '../../../src/routes/(protected)/biblioteca/livros/novo/+page.server';
 import { load as loanReceipt } from '../../../src/routes/(protected)/biblioteca/emprestimos/[id=integer]/recibo/+page.server';
+import { load as labels } from '../../../src/routes/(protected)/biblioteca/etiquetas/+page.server';
 
 export const protectedBibliotecaLoads = [
 	dashboard,
@@ -40,6 +41,7 @@ export const protectedBibliotecaLoads = [
 	bookList,
 	bookCreate,
 	loanReceipt,
+	labels,
 ];
 
 export const bibliotecaSimpleLoads = [
@@ -56,4 +58,5 @@ export const bibliotecaSimpleLoads = [
 	notice,
 	bookList,
 	bookCreate,
+	labels,
 ];
