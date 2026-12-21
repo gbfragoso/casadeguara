@@ -37,6 +37,7 @@ export const BIBLIOTECA_ROUTES: readonly CatalogRoute[] = [
 		'/biblioteca/emprestimos/[id=integer]/recibo',
 		({ emprestimo }) => `/biblioteca/emprestimos/${emprestimo}/recibo`,
 	),
+	staticModuleRoute('biblioteca-etiquetas', '/biblioteca/etiquetas'),
 	...registryRoutes('keywords', ({ keyword }) => keyword),
 	...registryRoutes('leitores', ({ cadastro }) => cadastro),
 	...registryRoutes('livros', ({ livro }) => livro),

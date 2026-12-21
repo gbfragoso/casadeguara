@@ -54,6 +54,12 @@
 			match: 'prefix',
 		},
 		{
+			href: resolve('biblioteca/etiquetas'),
+			label: 'Etiquetas',
+			icon: 'fa-solid fa-tags',
+			match: 'prefix',
+		},
+		{
 			href: resolve('biblioteca/leitores'),
 			label: 'Leitores',
 			icon: 'fa-solid fa-book-open-reader',
