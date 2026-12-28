@@ -18,6 +18,8 @@ describe('CadastroModel projections', () => {
 					frequencia: false,
 					desencarnado: false,
 					amigoFraterno: false,
+					telefone: null,
+					celular: null,
 				},
 			]);
 			expect(await model.fetchTesouraria(name)).toEqual([

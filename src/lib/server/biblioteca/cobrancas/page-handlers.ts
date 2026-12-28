@@ -1,5 +1,6 @@
 import type { Actions } from '@sveltejs/kit';
 
+import { buildWhatsappUrl, WHATSAPP_ORIGIN } from '#lib/cadastros/whatsapp.js';
 import { db } from '#lib/server/database/connection.js';
 import { cadastros, emprestimo, exemplar, livro } from '#lib/server/database/schema.js';
 import { requireLibraryAdminAccess } from '#lib/server/authorization/biblioteca.js';
@@ -36,7 +37,6 @@ const load = async ({ locals }: { locals: App.Locals }) => {
 	return { emprestimos: listOverdueLoans() };
 };
 
-const WHATSAPP_ORIGIN = 'https://wa.me';
 const EMAIL_SUBJECT = 'Prazo para devolução expirado';
 const SIGNATURE = 'Atenciosamente, Clébio Fragoso';
 
@@ -77,7 +77,7 @@ const actions = {
 		await registerCharge(notice.id);
 
 		const text = encodeURIComponent(buildWhatsappMessage(notice));
-		redirect(302, `${WHATSAPP_ORIGIN}/${telefone}?text=${text}`, { external: [WHATSAPP_ORIGIN] });
+		redirect(302, `${buildWhatsappUrl(telefone)}?text=${text}`, { external: [WHATSAPP_ORIGIN] });
 	},
 	email: async ({ request, locals }: ChargeEvent) => {
 		requireLibraryAdminAccess(locals.user);

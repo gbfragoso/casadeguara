@@ -90,7 +90,7 @@ describe('createBibliotecaCobrancasHandlers', () => {
 		['a library user without administrative access', 'biblioteca', 401],
 	])('refuses to register a charge for %s', async (_visitor, roles, status) => {
 		const { actions } = createBibliotecaCobrancasHandlers();
-		const event = { ...createChargeRequest({ telefone: '5579999999999' }), locals: createLocals(roles) };
+		const event = { ...createChargeRequest({ telefone: '79999999999' }), locals: createLocals(roles) };
 
 		const thrown = await actions.whatsapp(event).catch((reason: unknown) => reason);
 
@@ -102,7 +102,7 @@ describe('createBibliotecaCobrancasHandlers', () => {
 	it('registers the charge before contacting the reader', async () => {
 		const { actions } = createBibliotecaCobrancasHandlers();
 
-		await captureRedirect(actions.whatsapp(createChargeRequest({ telefone: '5579999999999' })));
+		await captureRedirect(actions.whatsapp(createChargeRequest({ telefone: '79999999999' })));
 
 		expect(registerChargeWhere).toHaveBeenCalledOnce();
 	});
@@ -113,7 +113,7 @@ describe('createBibliotecaCobrancasHandlers', () => {
 			'Estimado(a) João Conceição, o prazo para devolução do livro Nosso Lar expirou em 01/10/2026, ' +
 			'se possível dirigir-se à biblioteca para regularização. Atenciosamente, Clébio Fragoso';
 
-		const redirect = await captureRedirect(actions.whatsapp(createChargeRequest({ telefone: '5579999999999' })));
+		const redirect = await captureRedirect(actions.whatsapp(createChargeRequest({ telefone: '79999999999' })));
 
 		expect(redirect).toMatchObject({
 			status: 302,

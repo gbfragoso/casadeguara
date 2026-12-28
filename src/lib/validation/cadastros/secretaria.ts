@@ -13,6 +13,10 @@ export const secretariaSearchSchema = z.strictObject(
 	{
 		nome: createSearchNameSchema('trabalhador'),
 		trabalhadores: createCheckboxSchema('Filtro de trabalhadores inválido.').optional().default(false),
+		foto: z
+			.enum(['', 'com', 'sem'], { error: 'Filtro de foto inválido.' })
+			.optional()
+			.transform((value) => (value ? value === 'com' : undefined)),
 	},
 	'Dados do cadastro inválidos.',
 );

@@ -27,6 +27,7 @@ const getString = (value: unknown, field: string) =>
 export const getSecretariaSearchValues = (value: unknown) => ({
 	nome: getString(value, 'nome'),
 	trabalhadores: getString(value, 'trabalhadores'),
+	foto: getString(value, 'foto'),
 });
 
 export const getSecretariaFormValues = (value: unknown): SecretariaFormValues => ({

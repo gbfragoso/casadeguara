@@ -24,15 +24,23 @@ export const createRegistrationListHandlers = ({ model }: { model: ListModel }) 
 			}
 
 			try {
-				const cadastros = await model.fetchSecretaria(result.data.nome, result.data.trabalhadores);
-				const lista = cadastros.map(({ idleitor, nome, trab, frequencia, desencarnado, amigoFraterno }) => ({
-					idleitor,
-					nome,
-					trab,
-					frequencia,
-					desencarnado,
-					amigoFraterno,
-				}));
+				const cadastros = await model.fetchSecretaria(
+					result.data.nome,
+					result.data.trabalhadores,
+					result.data.foto,
+				);
+				const lista = cadastros.map(
+					({ idleitor, nome, trab, frequencia, desencarnado, amigoFraterno, telefone, celular }) => ({
+						idleitor,
+						nome,
+						trab,
+						frequencia,
+						desencarnado,
+						amigoFraterno,
+						telefone,
+						celular,
+					}),
+				);
 
 				return { cadastros: lista, values };
 			} catch {

@@ -13,6 +13,8 @@ const CADASTRO = {
 	frequencia: false,
 	desencarnado: false,
 	amigoFraterno: false,
+	telefone: null,
+	celular: null,
 };
 const WORKER_LABEL = 'Marcar MARIA como trabalhador';
 const FLAG_COLUMNS = [
@@ -30,7 +32,7 @@ const renderResults = (response: Response) => {
 	const send = vi.fn().mockResolvedValue(response);
 	vi.stubGlobal('fetch', send);
 	return renderComponent(Page, {
-		form: { cadastros: [CADASTRO], values: { nome: '', trabalhadores: 'false' } },
+		form: { cadastros: [CADASTRO], values: { nome: '', trabalhadores: 'false', foto: '' } },
 	}).then((target) => ({ target, send }));
 };
 

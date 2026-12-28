@@ -3,15 +3,54 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { updateCadastroFlag } from '../../../../../../src/lib/cadastros/flags';
 import Page from '../../../../../../src/routes/(protected)/secretaria/cadastros/+page.svelte';
-import { getRenderedAnchor, getRenderedInput, parseRenderedBody } from '../../../../support/rendered-document';
+import {
+	getRenderedAnchor,
+	getRenderedInput,
+	getRenderedSelect,
+	parseRenderedBody,
+} from '../../../../support/rendered-document';
+
+const CADASTRO = {
+	idleitor: 4,
+	nome: 'MARIA',
+	trab: true,
+	frequencia: false,
+	desencarnado: false,
+	amigoFraterno: false,
+	telefone: null,
+	celular: null,
+};
+
+const renderActions = (phones: { telefone: string | null; celular: string | null }) => {
+	const form = { cadastros: [{ ...CADASTRO, ...phones }], values: { nome: '', trabalhadores: 'false', foto: '' } };
+	const document = parseRenderedBody(render(Page, { props: { form } }).body);
+
+	const links = [...document.querySelectorAll('tbody a')].map((link) => ({
+		label: link.getAttribute('aria-label'),
+		text: link.textContent.trim(),
+		href: link.getAttribute('href'),
+		target: link.getAttribute('target'),
+	}));
+	const menus = [...document.querySelectorAll('tbody button[popovertarget]')].map((toggle) => ({
+		label: toggle.getAttribute('aria-label'),
+		links: document.querySelectorAll(`[id="${toggle.getAttribute('popovertarget')}"][popover] a`).length,
+	}));
+
+	return { links, menus };
+};
 
 describe('secretaria registration list page', () => {
 	it('retains search values and renders accessible errors, empty states, and results', () => {
 		const { body: invalidBody } = render(Page, {
-			props: { form: { values: { nome: 'Maria', trabalhadores: 'true' }, errors: { nome: ['Nome inválido.'] } } },
+			props: {
+				form: {
+					values: { nome: 'Maria', trabalhadores: 'true', foto: '' },
+					errors: { nome: ['Nome inválido.'] },
+				},
+			},
 		});
 		const { body: emptyBody } = render(Page, {
-			props: { form: { cadastros: [], values: { nome: '', trabalhadores: 'false' } } },
+			props: { form: { cadastros: [], values: { nome: '', trabalhadores: 'false', foto: '' } } },
 		});
 		const { body: resultsBody } = render(Page, {
 			props: {
@@ -24,9 +63,11 @@ describe('secretaria registration list page', () => {
 							frequencia: false,
 							desencarnado: false,
 							amigoFraterno: false,
+							telefone: null,
+							celular: null,
 						},
 					],
-					values: { nome: '', trabalhadores: 'false' },
+					values: { nome: '', trabalhadores: 'false', foto: '' },
 				},
 			},
 		});
@@ -53,7 +94,10 @@ describe('secretaria registration list page', () => {
 	it('associates a workers filter error with its checkbox', () => {
 		const { body } = render(Page, {
 			props: {
-				form: { values: { nome: '', trabalhadores: 'x' }, errors: { trabalhadores: ['Filtro inválido.'] } },
+				form: {
+					values: { nome: '', trabalhadores: 'x', foto: '' },
+					errors: { trabalhadores: ['Filtro inválido.'] },
+				},
 			},
 		});
 		const document = parseRenderedBody(body);
@@ -67,11 +111,76 @@ describe('secretaria registration list page', () => {
 
 	it('keeps a single element for the name error description', () => {
 		const { body } = render(Page, {
-			props: { form: { values: { nome: '', trabalhadores: 'false' }, errors: { nome: ['Nome inválido.'] } } },
+			props: {
+				form: { values: { nome: '', trabalhadores: 'false', foto: '' }, errors: { nome: ['Nome inválido.'] } },
+			},
 		});
 		const document = parseRenderedBody(body);
 
 		expect(document.querySelectorAll('#nome-errors')).toHaveLength(1);
+	});
+
+	it('offers every photo option and selects "Todos" before the first search', () => {
+		const document = parseRenderedBody(render(Page, { props: { form: null } }).body);
+
+		const select = getRenderedSelect(document, '#foto');
+
+		expect([...select.options].map(({ value, text }) => [value, text])).toEqual([
+			['', 'Todos'],
+			['com', 'Com foto'],
+			['sem', 'Sem foto'],
+		]);
+		expect(document.querySelector('#foto option[selected]')?.getAttribute('value')).toBe('');
+	});
+
+	it.each(['com', 'sem'])('keeps the "%s" photo option after the search', (foto) => {
+		const form = { cadastros: [], values: { nome: '', trabalhadores: 'false', foto } };
+
+		const document = parseRenderedBody(render(Page, { props: { form } }).body);
+
+		expect(document.querySelector('#foto option[selected]')?.getAttribute('value')).toBe(foto);
+	});
+
+	it('associates a photo filter error with its field through a single element', () => {
+		const form = {
+			values: { nome: '', trabalhadores: 'false', foto: 'talvez' },
+			errors: { foto: ['Filtro de foto inválido.'] },
+		};
+
+		const document = parseRenderedBody(render(Page, { props: { form } }).body);
+		const select = getRenderedSelect(document, '#foto');
+
+		expect(select.getAttribute('aria-invalid')).toBe('true');
+		expect(select.getAttribute('aria-describedby')).toBe('foto-errors');
+		expect(document.querySelectorAll('#foto-errors')).toHaveLength(1);
+		expect(document.querySelector('#foto-errors')?.textContent).toContain('Filtro de foto inválido.');
+	});
+
+	it('groups the formatted WhatsApp numbers in the menu of a single icon', () => {
+		const { links, menus } = renderActions({ telefone: '7933333333', celular: '79999999999' });
+
+		expect(menus).toEqual([{ label: 'Mostrar WhatsApp de MARIA', links: 2 }]);
+		expect(links.slice(1)).toEqual([
+			{
+				label: 'Conversar com MARIA por WhatsApp: (79) 3333-3333',
+				text: '(79) 3333-3333',
+				href: 'https://wa.me/557933333333',
+				target: '_blank',
+			},
+			{
+				label: 'Conversar com MARIA por WhatsApp: (79) 99999-9999',
+				text: '(79) 99999-9999',
+				href: 'https://wa.me/5579999999999',
+				target: '_blank',
+			},
+		]);
+	});
+
+	it('shows only the edit action without a valid phone', () => {
+		const { links, menus } = renderActions({ telefone: null, celular: '99' });
+
+		expect(links.map(({ label }) => label)).toEqual(['Editar cadastro de MARIA']);
+		expect(menus).toEqual([]);
 	});
 
 	it('rolls back a failed flag update with a visible error', async () => {
