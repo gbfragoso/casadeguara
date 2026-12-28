@@ -1,6 +1,6 @@
 import { ulike, unaccent } from '#lib/server/database/functions.js';
 import { cadastroFotos, cadastros } from '#lib/server/database/schema.js';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNotNull, isNull } from 'drizzle-orm';
 
 import type { CadastroDatabase } from './cadastro-database';
 import {
@@ -36,7 +36,13 @@ export const getBiblioteca = async (database: CadastroDatabase, id: number) => {
 	return cadastro;
 };
 
-export const fetchSecretaria = (database: CadastroDatabase, name: string, workersOnly: boolean) => {
+const buildPhotoFilter = (hasPhoto?: boolean) => {
+	if (hasPhoto === undefined) return undefined;
+
+	return hasPhoto ? isNotNull(cadastroFotos.cadastroId) : isNull(cadastroFotos.cadastroId);
+};
+
+export const fetchSecretaria = (database: CadastroDatabase, name: string, workersOnly: boolean, hasPhoto?: boolean) => {
 	const nameFilter = name ? ulike(cadastros.nome, `${name}%`) : undefined;
 	const workerFilter = workersOnly ? eq(cadastros.trab, true) : undefined;
 	const limit = workersOnly ? WORKER_CADASTRO_FETCH_LIMIT : CADASTRO_FETCH_LIMIT;
@@ -44,7 +50,8 @@ export const fetchSecretaria = (database: CadastroDatabase, name: string, worker
 	return database
 		.select(secretariaListFields)
 		.from(cadastros)
-		.where(and(nameFilter, workerFilter))
+		.leftJoin(cadastroFotos, eq(cadastroFotos.cadastroId, cadastros.idleitor))
+		.where(and(nameFilter, workerFilter, buildPhotoFilter(hasPhoto)))
 		.orderBy(unaccent(cadastros.nome))
 		.limit(limit);
 };

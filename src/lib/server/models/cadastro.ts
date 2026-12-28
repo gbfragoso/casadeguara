@@ -43,8 +43,8 @@ export class CadastroModel {
 		return updateBiblioteca(this.database, id, input, userAlteracao);
 	}
 
-	fetchSecretaria(name: string, workersOnly: boolean) {
-		return fetchSecretaria(this.database, name, workersOnly);
+	fetchSecretaria(name: string, workersOnly: boolean, hasPhoto?: boolean) {
+		return fetchSecretaria(this.database, name, workersOnly, hasPhoto);
 	}
 
 	getSecretaria(id: number) {

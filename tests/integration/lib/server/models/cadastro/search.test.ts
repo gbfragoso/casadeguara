@@ -49,6 +49,8 @@ describe('CadastroModel searches', () => {
 				frequencia: false,
 				desencarnado: false,
 				amigoFraterno: false,
+				telefone: null,
+				celular: null,
 			});
 			expect(tesouraria).toContainEqual({ idleitor: created.idleitor, nome: name, telefone: null, trab: false });
 		});

@@ -33,6 +33,8 @@ export const secretariaListFields = {
 	frequencia: cadastros.frequencia,
 	desencarnado: cadastros.desencarnado,
 	amigoFraterno: cadastros.amigoFraterno,
+	telefone: cadastros.telefone,
+	celular: cadastros.celular,
 };
 
 export const secretariaDetailFields = {

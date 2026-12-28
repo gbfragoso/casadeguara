@@ -74,4 +74,22 @@ describe('secretaria registration schemas', () => {
 		expect(valid).toMatchObject({ success: true, data: { nome: 'João', trabalhadores: true } });
 		expect(getFieldErrors(invalid)?.nome).toEqual(['Nome do trabalhador inválido.']);
 	});
+
+	it.each([
+		['an absent value', {}, undefined],
+		['"Todos"', { foto: '' }, undefined],
+		['"Com foto"', { foto: 'com' }, true],
+		['"Sem foto"', { foto: 'sem' }, false],
+	])('converts %s into the photo filter', (_option, input, expected) => {
+		const result = secretariaSearchSchema.safeParse({ nome: '', ...input });
+
+		expect(result.success).toBe(true);
+		expect(result.data?.foto).toBe(expected);
+	});
+
+	it('rejects an unknown photo filter', () => {
+		const result = secretariaSearchSchema.safeParse({ nome: '', foto: 'talvez' });
+
+		expect(getFieldErrors(result)?.foto).toEqual(['Filtro de foto inválido.']);
+	});
 });
